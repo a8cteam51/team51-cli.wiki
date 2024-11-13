@@ -48,6 +48,7 @@ Console Tool
 **wpcom:**
 
 * [`wpcom:add-site-sticker`](#wpcomadd-site-sticker)
+* [`wpcom:clone-site`](#wpcomclone-site)
 * [`wpcom:connect-site-repository`](#wpcomconnect-site-repository)
 * [`wpcom:create-production-site`](#wpcomcreate-site)
 * [`wpcom:create-site`](#wpcomcreate-site)
@@ -982,15 +983,15 @@ Rotates the private key in a DeployHQ project.
 
 ### Usage
 
-* `deployhq:rotate-project-private-key [--all] [--dev] [--no-autocomplete] [--] [<project>]`
+* `deployhq:rotate-project-private-key [--multiple MULTIPLE] [--dev] [--no-autocomplete] [--] [<project>]`
 
-Use this command to rotate the private key in a DeployHQ project.
+Use this command to rotate the private key in one or more DeployHQ projects.
 
 ### Arguments
 
 #### `project`
 
-The name of the project to rotate the private key for.
+The permalink of the project to rotate the private key for.
 
 * Is required: no
 * Is array: no
@@ -998,15 +999,15 @@ The name of the project to rotate the private key for.
 
 ### Options
 
-#### `--all`
+#### `--multiple`
 
-Whether to process all projects or just a single given one.
+Determines whether to process multiple projects. Accepted values are `all` or a comma-separated list of project permalinks.
 
-* Accept value: no
-* Is value required: no
+* Accept value: yes
+* Is value required: yes
 * Is multiple: no
 * Is negatable: no
-* Default: `false`
+* Default: `NULL`
 
 #### `--dev`
 
@@ -1383,7 +1384,7 @@ The slug of the GitHub repository to operate on.
 
 #### `--multiple`
 
-Determines whether the 'repository' argument is optional or not. Accepts only 'all' currently.
+Determines whether the 'repository' argument is optional or not. Accepts 'all' or a comma-separated list of repository slugs.
 
 * Accept value: yes
 * Is value required: yes
@@ -1496,7 +1497,7 @@ Domain or WPCOM ID of the site to list the plugins for.
 
 #### `--multiple`
 
-Determines whether the `site` argument is optional or not. Accepted value is `all`.
+Determines whether the `site` argument is optional or not. Accepted values are `all` or a comma-separated list of site IDs or domains.
 
 * Accept value: yes
 * Is value required: yes
@@ -2594,7 +2595,7 @@ The site ID or domain to delete the collaborator from.
 
 #### `--multiple`
 
-Determines whether the `site` argument is optional or not. Accepted values are `related` and `all`.
+Process multiple sites. Use `all` for all sites, `related` for related sites, or a comma-separated list of site IDs or domains.
 
 * Accept value: yes
 * Is value required: yes
@@ -2993,7 +2994,7 @@ The ID, email, or username of the site SFTP user for which to rotate the passwor
 
 #### `--multiple`
 
-Determines whether the 'site' argument is optional or not. Accepted values are 'related' and 'all'.
+Determines whether the 'site' argument is optional or not. Accepted values are 'related', 'all', or a comma-separated list of site IDs or domains.
 
 * Accept value: yes
 * Is value required: yes
@@ -3126,7 +3127,7 @@ The email of the site WP user for which to rotate the password. The default is c
 
 #### `--multiple`
 
-Determines whether the `site` argument is optional or not. Accepted values are `related` and `all`.
+Determines whether the `site` argument is optional or not. Accepted values are `related`, `all`, or a comma-separated list of site IDs or domains.
 
 * Accept value: yes
 * Is value required: yes
@@ -3231,19 +3232,11 @@ Runs a given WP-CLI command on a given Pressable site.
 
 ### Usage
 
-* `pressable:run-site-wp-cli-command [--multiple MULTIPLE] [--skip-output] [--dev] [--no-autocomplete] [--] <site> <wp-cli-command>`
+* `pressable:run-site-wp-cli-command [--multiple MULTIPLE] [--skip-output] [--dev] [--no-autocomplete] [--] <wp-cli-command> [<site>]`
 
 This command allows you to run an arbitrary WP-CLI command on a Pressable site.
 
 ### Arguments
-
-#### `site`
-
-The domain or numeric Pressable ID of the site to open the shell to.
-
-* Is required: yes
-* Is array: no
-* Default: `NULL`
 
 #### `wp-cli-command`
 
@@ -3253,11 +3246,19 @@ The WP-CLI command to run.
 * Is array: no
 * Default: `NULL`
 
+#### `site`
+
+The domain or numeric Pressable ID of the site to open the shell to.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
 ### Options
 
 #### `--multiple`
 
-Determines whether the `site` argument is optional or not. Accepted value is `all`.
+Determines whether the `site` argument is optional or not. Accepted values are `all` or a comma-separated list of site IDs or domains.
 
 * Accept value: yes
 * Is value required: yes
@@ -3488,6 +3489,129 @@ Sticker to add to the site. Any sticker with the team-51- prefix and the blocked
 * Default: `NULL`
 
 ### Options
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`wpcom:clone-site`
+------------------
+
+Creates a new staging site for a WordPress.com site.
+
+### Usage
+
+* `wpcom:clone-site [--branch BRANCH] [--skip-safety-net] [--dev] [--no-autocomplete] [--] <site>`
+
+Use this command to create a staging staging site for an existing WordPress.com site.
+
+### Arguments
+
+#### `site`
+
+The site for which to create the staging site.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--branch`
+
+The branch to deploy to the site from. Defaults to `develop`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--skip-safety-net`
+
+Skip the installation of SafetyNet as a mu-plugin.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
 
 #### `--dev`
 
@@ -3831,7 +3955,7 @@ Deletes a WP user from WPCOM sites.
 
 ### Usage
 
-* `wpcom:delete-site-wp-user [--multiple MULTIPLE] [--dev] [--no-autocomplete] [--] <email> [<site>]`
+* `wpcom:delete-site-wp-user [--multiple MULTIPLE] [--dry-run] [--dev] [--no-autocomplete] [--] <email> [<site>]`
 
 Use this command to delete a WP user from WPCOM sites.
 
@@ -3857,13 +3981,23 @@ The domain or WPCOM ID of the site to delete the user from.
 
 #### `--multiple`
 
-Determines whether the `site` argument is optional or not. Accepted values are `all`.
+Determines whether the `site` argument is optional or not. Accepted values are `all` or a comma-separated list of site IDs or domains.
 
 * Accept value: yes
 * Is value required: yes
 * Is multiple: no
 * Is negatable: no
 * Default: `NULL`
+
+#### `--dry-run`
+
+Perform a dry run without actually deleting users
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
 
 #### `--dev`
 
@@ -4794,7 +4928,7 @@ The email of the site WP user for which to rotate the password. The default is c
 
 #### `--multiple`
 
-Determines whether the `site` argument is optional or not. Accepted value is `all`.
+Determines whether the `site` argument is optional or not. Accepted values are `all` or a comma-separated list of site IDs or URLs.
 
 * Accept value: yes
 * Is value required: yes
