@@ -16,6 +16,7 @@ Console Tool
 
 **github:**
 
+* [`github:add-checklist`](#githubadd-checklist)
 * [`github:create-repository`](#githubcreate-repository)
 * [`github:export-pattern-to-repo`](#githubexport-pattern-to-repo)
 * [`github:update-repository-secret`](#githubupdate-repository-secret)
@@ -151,9 +152,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -264,9 +275,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -395,9 +416,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -542,9 +573,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -654,9 +695,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -787,9 +838,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -926,9 +987,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -1039,9 +1110,208 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`github:add-checklist`
+----------------------
+
+Adds a checklist to a GitHub repository.
+
+### Usage
+
+* `github:add-checklist [--a8c] [--partner-pays-wpcom] [--retain-jetpack-likes] [--sensei] [--woocommerce] [--wpcom-to-pressable-migration] [--dev] [--no-autocomplete] [--] <checklist> <repository> <host>`
+
+This command adds a checklist to a GitHub repository.
+
+### Arguments
+
+#### `checklist`
+
+The checklist to add. (launch, migrate-pressable-dns, qa-engineer)
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `repository`
+
+The slug of the repository to add the checklist to.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `host`
+
+The hosting platform of the site. (pressable, wpcom-atomic, wpcom-simple)
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--a8c`
+
+This site is an a8c property or product website.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--partner-pays-wpcom`
+
+The partner will be paying WordPress.com for hosting.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--retain-jetpack-likes`
+
+Jetpack likes will need to be retained during migration.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--sensei`
+
+The site has Sensei installed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--woocommerce`
+
+The site has WooCommerce installed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--wpcom-to-pressable-migration`
+
+The site has previously been hosted on WordPress.com or WordPress VIP.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -1182,9 +1452,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -1239,7 +1519,7 @@ Exports a block pattern from a site to a GitHub.
 
 ### Usage
 
-* `github:export-pattern-to-repo [--dev] [--no-autocomplete] [--] <site> <pattern-name> <category-slug>`
+* `github:export-pattern-to-repo [--preserve-images] [--dev] [--no-autocomplete] [--] <site> <pattern-name> <category-slug>`
 
 This command exports a specified block pattern into a category within a GitHub repository.
 
@@ -1271,6 +1551,16 @@ The slug of the category under which the pattern should be exported. It should b
 
 ### Options
 
+#### `--preserve-images`
+
+Skip substition of placeholder images.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
 #### `--dev`
 
 Run the CLI tool in developer mode.
@@ -1301,9 +1591,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -1422,9 +1722,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -1545,9 +1855,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -1648,9 +1968,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -1761,9 +2091,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -1894,9 +2234,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -2014,9 +2364,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -2135,9 +2495,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -2277,9 +2647,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -2401,9 +2781,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -2512,9 +2902,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -2643,9 +3043,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -2796,9 +3206,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -2909,9 +3329,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -3042,9 +3472,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -3175,9 +3615,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -3306,9 +3756,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -3409,9 +3869,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -3520,9 +3990,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -3643,9 +4123,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -3784,9 +4274,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -3898,9 +4398,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -4029,9 +4539,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -4132,9 +4652,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -4235,9 +4765,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -4369,9 +4909,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -4496,9 +5046,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -4629,9 +5189,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -4732,9 +5302,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -4843,9 +5423,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -4976,9 +5566,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
@@ -5097,9 +5697,19 @@ Display help for the given command. When no command is given display help for th
 * Is negatable: no
 * Default: `false`
 
-#### `--quiet|-q`
+#### `--silent`
 
 Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
 
 * Accept value: no
 * Is value required: no
