@@ -2158,7 +2158,7 @@ List all connected sites where a given plugin is installed.
 
 ### Usage
 
-* `jetpack:plugin-search [--partial] [--version-search VERSION-SEARCH] [--version-operator VERSION-OPERATOR] [--dev] [--no-autocomplete] [--] <plugin>`
+* `jetpack:plugin-search [--partial] [--version-search VERSION-SEARCH] [--version-operator VERSION-OPERATOR] [--status STATUS] [--export EXPORT] [--export-format EXPORT-FORMAT] [--export-exclude EXPORT-EXCLUDE] [--dev] [--force-update] [--no-autocomplete] [--] <plugin>`
 
 Use this command to find which sites have a given plugin installed. Only sites with an active Jetpack connection to WPCOM are searched through.
 
@@ -2204,9 +2204,59 @@ The operator to use for the version comparison.
 * Is negatable: no
 * Default: `NULL`
 
+#### `--status`
+
+Only list plugins with this status. Accepted values are `active` and `inactive`. Lists both if omitted.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--export`
+
+If provided, the output will be saved inside the specified file in addition to the terminal.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--export-format`
+
+The format to export the sites in. Accepted values are `json`, and `csv`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'csv'`
+
+#### `--export-exclude`
+
+Exclude columns from the export option. Possible values: `Site ID`, `Site URL`, `Plugin Name`, `Plugin Slug`, `Plugin Version`, and `Plugin Status`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: yes
+* Is negatable: no
+* Default: `array ()`
+
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
