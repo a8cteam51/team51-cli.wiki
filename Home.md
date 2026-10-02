@@ -1,5 +1,5 @@
-Console Tool
-============
+Team51 CLI 12afc43 (2026-10-02)
+===============================
 
 * [`completion`](#completion)
 * [`export-commands`](#export-commands)
@@ -19,19 +19,27 @@ Console Tool
 * [`github:add-checklist`](#githubadd-checklist)
 * [`github:create-repository`](#githubcreate-repository)
 * [`github:export-pattern-to-repo`](#githubexport-pattern-to-repo)
-* [`github:update-repository-secret`](#githubupdate-repository-secret)
+* [`github:self-add-to-repository`](#githubself-add-to-repository)
 
 **jetpack:**
 
+* [`jetpack:connection-triage`](#jetpackconnection-triage)
 * [`jetpack:export-site-plugins`](#jetpackexport-site-plugins)
 * [`jetpack:list-site-modules`](#jetpacklist-site-modules)
+* [`jetpack:list-site-plugins`](#jetpacklist-site-plugins)
 * [`jetpack:module-search`](#jetpackmodule-search)
 * [`jetpack:plugin-search`](#jetpackplugin-search)
+* [`jetpack:plugin-update`](#jetpackplugin-update)
 * [`jetpack:set-site-module-status`](#jetpackset-site-module-status)
 * [`jetpack:toggle-site-module`](#jetpackset-site-module-status)
 
+**poseidon:**
+
+* [`poseidon:pr-review`](#poseidonpr-review)
+
 **pressable:**
 
+* [`pressable:add-bilmur-tracking`](#pressableadd-bilmur-tracking)
 * [`pressable:add-site-domain`](#pressableadd-site-domain)
 * [`pressable:clone-site`](#pressableclone-site)
 * [`pressable:create-development-site`](#pressableclone-site)
@@ -39,6 +47,8 @@ Console Tool
 * [`pressable:create-site`](#pressablecreate-site)
 * [`pressable:create-site-collaborator`](#pressablecreate-site-collaborator)
 * [`pressable:delete-site-collaborator`](#pressabledelete-site-collaborator)
+* [`pressable:download-site-database`](#pressabledownload-site-database)
+* [`pressable:download-site-plugins`](#pressabledownload-site-plugins)
 * [`pressable:list-site-php-errors`](#pressablelist-site-php-errors)
 * [`pressable:open-site-shell`](#pressableopen-site-shell)
 * [`pressable:rotate-site-sftp-user-password`](#pressablerotate-site-sftp-user-password)
@@ -49,20 +59,28 @@ Console Tool
 **wpcom:**
 
 * [`wpcom:add-site-sticker`](#wpcomadd-site-sticker)
+* [`wpcom:atlantis-status`](#wpcomatlantis-status)
 * [`wpcom:clone-site`](#wpcomclone-site)
 * [`wpcom:connect-site-repository`](#wpcomconnect-site-repository)
 * [`wpcom:create-production-site`](#wpcomcreate-site)
 * [`wpcom:create-site`](#wpcomcreate-site)
+* [`wpcom:create-site-wp-user`](#wpcomcreate-site-wp-user)
 * [`wpcom:delete-site-wp-user`](#wpcomdelete-site-wp-user)
-* [`wpcom:list-site-plugins`](#wpcomlist-site-plugins)
+* [`wpcom:download-site-database`](#wpcomdownload-site-database)
+* [`wpcom:download-site-plugins`](#wpcomdownload-site-plugins)
 * [`wpcom:list-site-stickers`](#wpcomlist-site-stickers)
 * [`wpcom:list-sites`](#wpcomlist-sites)
 * [`wpcom:list-sites-stats-orders`](#wpcomlist-sites-stats-orders)
 * [`wpcom:list-sites-stats-summary`](#wpcomlist-sites-stats-summary)
 * [`wpcom:list-sites-with-sticker`](#wpcomlist-sites-with-sticker)
 * [`wpcom:remove-site-sticker`](#wpcomremove-site-sticker)
+* [`wpcom:rotate-site-sftp-user-password`](#wpcomrotate-site-sftp-user-password)
 * [`wpcom:rotate-site-wp-user-password`](#wpcomrotate-site-wp-user-password)
 * [`wpcom:run-site-wp-cli-command`](#wpcomrun-site-wp-cli-command)
+* [`wpcom:site:deployment:webhook:create`](#wpcomsitedeploymentwebhookcreate)
+* [`wpcom:site:deployment:webhook:delete`](#wpcomsitedeploymentwebhookdelete)
+* [`wpcom:site:deployment:webhook:list`](#wpcomsitedeploymentwebhooklist)
+* [`wpcom:site:deployment:webhook:sync-secret`](#wpcomsitedeploymentwebhooksync-secret)
 
 `completion`
 ------------
@@ -71,7 +89,7 @@ Dump the shell completion script
 
 ### Usage
 
-* `completion [--debug] [--dev] [--no-autocomplete] [--] [<shell>]`
+* `completion [--debug] [--dev] [--force-update] [--no-autocomplete] [--] [<shell>]`
 
 The completion command dumps the shell completion script required
 to use shell autocompletion (currently, bash, fish, zsh completion are supported).
@@ -98,7 +116,7 @@ Dynamic installation
 
 Add this to the end of your shell configuration file (e.g. "~/.zshrc"):
 
-    eval "$(/Users/taco/team51-cli/team51-cli.php completion zsh)"
+    eval "$(/usr/local/bin/team51 completion zsh)"
 
 ### Arguments
 
@@ -125,6 +143,16 @@ Tail the completion debug log
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -219,7 +247,7 @@ Exports all commands to a file in the specified format.
 
 ### Usage
 
-* `export-commands [-f|--format FORMAT] [-d|--destination DESTINATION] [--dev] [--no-autocomplete]`
+* `export-commands [-f|--format FORMAT] [-d|--destination DESTINATION] [--dev] [--force-update] [--no-autocomplete]`
 
 Use this command to export all commands to a file in the specified format.
 
@@ -248,6 +276,16 @@ If provided, the output will be saved inside the specified file instead of the t
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -342,7 +380,7 @@ Display help for a command
 
 ### Usage
 
-* `help [--format FORMAT] [--raw] [--dev] [--no-autocomplete] [--] [<command_name>]`
+* `help [--format FORMAT] [--raw] [--dev] [--force-update] [--no-autocomplete] [--] [<command_name>]`
 
 The help command displays help for a given command:
 
@@ -389,6 +427,16 @@ To output raw command help
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -483,7 +531,7 @@ List commands
 
 ### Usage
 
-* `list [--raw] [--format FORMAT] [--short] [--dev] [--no-autocomplete] [--] [<namespace>]`
+* `list [--raw] [--format FORMAT] [--short] [--dev] [--force-update] [--no-autocomplete] [--] [<namespace>]`
 
 The list command lists all commands:
 
@@ -546,6 +594,16 @@ To skip describing commands' arguments
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -640,7 +698,7 @@ Connects a project to a GitHub repository on DeployHQ.
 
 ### Usage
 
-* `deployhq:connect-project-repository [--dev] [--no-autocomplete] [--] <project> <repository>`
+* `deployhq:connect-project-repository [--dev] [--force-update] [--no-autocomplete] [--] <project> <repository>`
 * `deployhq:connect-project-repo`
 
 Use this command to connect a DeployHQ project to a GitHub repository.
@@ -668,6 +726,16 @@ The slug of the GitHub repository to connect.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -762,7 +830,7 @@ Creates a new project on DeployHQ.
 
 ### Usage
 
-* `deployhq:create-project [--zone-id ZONE-ID] [--template-id TEMPLATE-ID] [--repository REPOSITORY] [--dev] [--no-autocomplete] [--] <name>`
+* `deployhq:create-project [--zone-id ZONE-ID] [--template-id TEMPLATE-ID] [--repository REPOSITORY] [--dev] [--force-update] [--no-autocomplete] [--] <name>`
 
 Use this command to create a new project on DeployHQ.
 
@@ -811,6 +879,16 @@ The slug of the GitHub repository to connect the project to, if any.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -905,7 +983,7 @@ Creates a new server for a project on DeployHQ.
 
 ### Usage
 
-* `deployhq:create-project-server [--branch BRANCH] [--branch-source BRANCH-SOURCE] [--dev] [--no-autocomplete] [--] <project> <site> <name>`
+* `deployhq:create-project-server [--branch BRANCH] [--branch-source BRANCH-SOURCE] [--dev] [--force-update] [--no-autocomplete] [--] <project> <site> <name>`
 
 Use this command to create a new server for a project on DeployHQ.
 
@@ -960,6 +1038,16 @@ The existing branch to create the new one off of if it does not exist.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -1054,7 +1142,7 @@ Rotates the private key in a DeployHQ project.
 
 ### Usage
 
-* `deployhq:rotate-project-private-key [--multiple MULTIPLE] [--dev] [--no-autocomplete] [--] [<project>]`
+* `deployhq:rotate-project-private-key [--multiple MULTIPLE] [--dev] [--force-update] [--no-autocomplete] [--] [<project>]`
 
 Use this command to rotate the private key in one or more DeployHQ projects.
 
@@ -1083,6 +1171,16 @@ Determines whether to process multiple projects. Accepted values are `all` or a 
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -1177,7 +1275,7 @@ Adds a checklist to a GitHub repository.
 
 ### Usage
 
-* `github:add-checklist [--a8c] [--partner-pays-wpcom] [--retain-jetpack-likes] [--sensei] [--woocommerce] [--wpcom-to-pressable-migration] [--dev] [--no-autocomplete] [--] <checklist> <repository> <host>`
+* `github:add-checklist [--skip-issue] [--a8c] [--partner-pays-wpcom] [--retain-jetpack-likes] [--sensei] [--woocommerce] [--wpcom-to-pressable-migration] [--site-redesign] [--dev] [--force-update] [--no-autocomplete] [--] <checklist> <repository> <host>`
 
 This command adds a checklist to a GitHub repository.
 
@@ -1209,6 +1307,16 @@ The hosting platform of the site. (pressable, wpcom-atomic, wpcom-simple)
 
 ### Options
 
+#### `--skip-issue`
+
+Skip creating the issue on the repository. Checklist text will be output to the terminal instead.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
 #### `--a8c`
 
 This site is an a8c property or product website.
@@ -1221,7 +1329,7 @@ This site is an a8c property or product website.
 
 #### `--partner-pays-wpcom`
 
-The partner will be paying WordPress.com for hosting.
+The partner will be paying for their plans and subscriptions.
 
 * Accept value: no
 * Is value required: no
@@ -1269,9 +1377,29 @@ The site has previously been hosted on WordPress.com or WordPress VIP.
 * Is negatable: no
 * Default: `false`
 
+#### `--site-redesign`
+
+This site already has a Team 51 GitHub code repository.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -1366,7 +1494,7 @@ Creates a new GitHub repository on github.com in the organization specified by t
 
 ### Usage
 
-* `github:create-repository [--homepage HOMEPAGE] [--description DESCRIPTION] [--type TYPE] [--custom-properties CUSTOM-PROPERTIES] [--dev] [--no-autocomplete] [--] <name>`
+* `github:create-repository [--homepage HOMEPAGE] [--description DESCRIPTION] [--type TYPE] [--no-code-theme [NO-CODE-THEME]] [--classification CLASSIFICATION] [--custom-properties CUSTOM-PROPERTIES] [--dev] [--force-update] [--no-autocomplete] [--] <name>`
 
 This command allows you to create a new Github repository.
 
@@ -1404,7 +1532,27 @@ A short, human-friendly description for this project.
 
 #### `--type`
 
-The name of the template repository to use, if any. One of either `project`, `plugin`, or `issues`. Default empty repo.
+The type of repository to create, which decides the template it is generated from. One of either `project`, `no-code-project`, `plugin`, `issues`, or `empty`. Default empty repo.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--no-code-theme`
+
+The name of the no-code theme to use for the repository.
+
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--classification`
+
+The classification taxonomy tag to apply to the repository. One of: partner-site, plugin, theme, internal-tool, migration-tool, browser-extension, block-or-pattern, documentation, sandbox, scaffold.
 
 * Accept value: yes
 * Is value required: yes
@@ -1425,6 +1573,16 @@ The custom properties to set for the repository.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -1519,7 +1677,7 @@ Exports a block pattern from a site to a GitHub.
 
 ### Usage
 
-* `github:export-pattern-to-repo [--preserve-images] [--dev] [--no-autocomplete] [--] <site> <pattern-name> <category-slug>`
+* `github:export-pattern-to-repo [--preserve-images] [--dev] [--force-update] [--no-autocomplete] [--] <site> <pattern-name> <category-slug>`
 
 This command exports a specified block pattern into a category within a GitHub repository.
 
@@ -1564,6 +1722,16 @@ Skip substition of placeholder images.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -1651,30 +1819,26 @@ Do not ask any interactive question
 * Is negatable: no
 * Default: `false`
 
-`github:update-repository-secret`
----------------------------------
+`github:self-add-to-repository`
+-------------------------------
 
-Updates the value of a GitHub repository secret.
+Adds your authenticated GitHub user (per `gh` CLI) to a repository as a push collaborator.
 
 ### Usage
 
-* `github:update-repository-secret [--multiple MULTIPLE] [--dev] [--no-autocomplete] [--] <secret-name> [<repository>]`
+* `github:self-add-to-repository [--dev] [--force-update] [--no-autocomplete] [--] [<repository>]`
 
-This command allows you to update a GitHub repository secret. If the secret does not exist on the repository, it gets skipped.
+This command resolves the currently authenticated GitHub username from the `gh` CLI and adds it to the given repository with `push` permission.
+
+`gh` must be installed and logged in (`gh auth login`). Adding any other user is intentionally not supported.
+
+Poseidon infrastructure repositories (`poseidon-runner`, `poseidon-actions`) are locked and cannot be joined through this command.
 
 ### Arguments
 
-#### `secret-name`
-
-The name of the secret to update.
-
-* Is required: yes
-* Is array: no
-* Default: `NULL`
-
 #### `repository`
 
-The slug of the GitHub repository to operate on.
+The slug of the GitHub repository to add yourself to.
 
 * Is required: no
 * Is array: no
@@ -1682,19 +1846,164 @@ The slug of the GitHub repository to operate on.
 
 ### Options
 
-#### `--multiple`
+#### `--dev`
 
-Determines whether the 'repository' argument is optional or not. Accepts 'all' or a comma-separated list of repository slugs.
+Run the CLI tool in developer mode.
 
-* Accept value: yes
-* Is value required: yes
+* Accept value: no
+* Is value required: no
 * Is multiple: no
 * Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
 * Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`jetpack:connection-triage`
+---------------------------
+
+Triages Jetpack connection issues for sites and generates a report.
+
+### Usage
+
+* `jetpack:connection-triage [--dev] [--force-update] [--no-autocomplete] [--] [<csv-path>]`
+
+Use this command to identify and analyze sites with Jetpack connection problems. It will check connection status and generate a CSV report with details about problematic connections.
+
+You can either provide a CSV of specific sites to check, or run it without arguments to check all connected Jetpack sites.
+
+Examples:
+  Check all Jetpack sites:
+    $ team51 jetpack:connection-triage
+
+  Check specific sites from a CSV:
+    $ team51 jetpack:connection-triage /path/to/sites.csv
+
+CSV Format:
+The input CSV should have 2 columns:
+- Column 1: Blog ID (numeric WordPress.com blog ID)
+- Column 2: Site URL (full URL including protocol)
+
+Generated Report:
+The command generates a CSV report with the following columns:
+- Site ID: The WordPress.com blog ID
+- Site URL: The site's URL
+- Status: HTTP status code from connection check
+- New Blog ID: If site has a new connection, the new blog ID
+- Notes: Detailed findings and recommended actions
+
+### Arguments
+
+#### `csv-path`
+
+A path to a CSV with 2 columns, blog ID and url. If not provided, will check all connected Jetpack sites.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
 
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -1789,7 +2098,7 @@ Export a list of plugins installed on WPCOM or Jetpack-connected sites.
 
 ### Usage
 
-* `jetpack:export-site-plugins [--multiple MULTIPLE] [-d|--destination DESTINATION] [--dev] [--no-autocomplete] [--] [<site>]`
+* `jetpack:export-site-plugins [--multiple MULTIPLE] [-d|--destination DESTINATION] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
 
 Use this command to export a list of plugins installed on sites. Only sites with an active Jetpack connection to WPCOM are included.
 
@@ -1828,6 +2137,16 @@ The destination file to export the plugins to.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -1922,7 +2241,7 @@ Lists the status of Jetpack modules on a given site.
 
 ### Usage
 
-* `jetpack:list-site-modules [--dev] [--no-autocomplete] [--] <site>`
+* `jetpack:list-site-modules [--dev] [--force-update] [--no-autocomplete] [--] <site>`
 
 Use this command to show a list of Jetpack modules on a given site together with their status. This command requires that the given site has an active Jetpack connection to WPCOM.
 
@@ -1941,6 +2260,139 @@ Domain or WPCOM ID of the site to fetch the information for.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`jetpack:list-site-plugins`
+---------------------------
+
+List the plugins installed on a WPCOM or Jetpack-connected site.
+
+### Usage
+
+* `jetpack:list-site-plugins [--dev] [--force-update] [--no-autocomplete] [--] <site>`
+
+Use this command to list the plugins installed on a WPCOM or Jetpack-connected site.
+
+### Arguments
+
+#### `site`
+
+Domain or WPCOM ID of the site to list the plugins for.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -2035,7 +2487,7 @@ List all connected sites where a given Jetpack module is in a given status.
 
 ### Usage
 
-* `jetpack:module-search [--status STATUS] [--dev] [--no-autocomplete] [--] <module>`
+* `jetpack:module-search [--status STATUS] [--dev] [--force-update] [--no-autocomplete] [--] <module>`
 
 Use this command to find which sites have a given Jetpack module in a given status. Only sites with an active Jetpack connection to WPCOM are searched through.
 
@@ -2064,6 +2516,16 @@ The status to check for. Must be one of 'on' or 'off'. By default, 'on'.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -2344,6 +2806,189 @@ Do not ask any interactive question
 * Is negatable: no
 * Default: `false`
 
+`jetpack:plugin-update`
+-----------------------
+
+Updates a given plugin on connected sites where it is installed.
+
+### Usage
+
+* `jetpack:plugin-update [--sites SITES] [--environment ENVIRONMENT] [--release RELEASE] [--refresh] [--dry-run] [--yes] [--dev] [--force-update] [--no-autocomplete] [--] <plugin>`
+
+Use this command to push a new plugin release to sites that have the plugin installed. Pass --sites to choose the targets: `all` for the whole connected fleet, a comma-separated list of site URLs and/or WPCOM IDs, or the path to a CSV whose first column holds the site URLs. Each site is updated via the WPCOM plugin update endpoint, which relies on the site having already detected a newer version from the plugin's own update source (wp.org, or a custom Update URI such as GitHub) — so a freshly published release may not reach every site immediately. If a release has been published but sites have not detected it yet, pass --refresh to make the targeted sites (those chosen with --sites) re-check for updates first (via the Atlantis lever), then update. Only sites with an active Jetpack connection to WPCOM are processed.
+
+### Arguments
+
+#### `plugin`
+
+The plugin to update. The term is matched exactly against the folder name, the main file name, and the textdomain.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--sites`
+
+Which sites to update: `all` for the whole connected fleet, a comma-separated list of site URLs and/or numeric WPCOM IDs, or a path to a CSV file whose first column holds the site URLs.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--environment`
+
+Restrict the chosen sites by environment: `staging` acts only on sites whose URL contains "staging"; `production` skips every site whose URL contains "staging". Applied after --sites.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--release`
+
+The plugin version you are publishing. When set, each site is reported as updated / current / ahead / behind relative to it, so sites running a newer (e.g. test) build, or ones the release has not reached, are surfaced.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--refresh`
+
+Before updating, force the targeted sites to re-check for updates (via the Atlantis lever) so a just-published wp.org or WooCommerce.com release is detected even if their update cache has not refreshed yet. Runs synchronously against the sites you chose with --sites.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--dry-run`
+
+List the sites that would be updated without updating them.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--yes`
+
+Skip the confirmation prompt before updating.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
 `jetpack:set-site-module-status`
 --------------------------------
 
@@ -2351,7 +2996,7 @@ Sets the status of Jetpack modules on a given site.
 
 ### Usage
 
-* `jetpack:set-site-module-status [--dev] [--no-autocomplete] [--] <site> <module> [<status>]`
+* `jetpack:set-site-module-status [--dev] [--force-update] [--no-autocomplete] [--] <site> <module> [<status>]`
 * `jetpack:toggle-site-module`
 
 Use this command to enable/disable a given Jetpack module on a given site. This command requires that the given site has an active Jetpack connection to WPCOM.
@@ -2387,6 +3032,326 @@ The status to set the module to. Must be one of 'on' or 'off'. By default, 'on'.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`poseidon:pr-review`
+--------------------
+
+Runs the Poseidon AI code review against a pull request using your local `gh` and `claude` CLIs.
+
+### Usage
+
+* `poseidon:pr-review [--no-clone] [--model MODEL] [--max-turns MAX-TURNS] [--dev] [--force-update] [--no-autocomplete] [--] [<pr>]`
+
+This command fetches the Poseidon review prompt from `a8cteam51/poseidon-actions` (trunk), clones the PR locally, and runs the local `claude` CLI to review it.
+
+It uses your own `gh` and `claude` authentication (not OpsOasis), so it works on any PR you have GitHub access to — including repos outside a8cteam51 such as `Automattic`.
+
+The command is read-only: it prints the review to the terminal and posts nothing. The agent runs in Claude Code restricted mode, and its only GitHub access is `gh pr view` and `gh pr diff`.
+
+### Arguments
+
+#### `pr`
+
+Pull request URL (https://HOST/OWNER/REPO/pull/N, including GitHub Enterprise hosts) or OWNER/REPO#N for github.com. Prompted for if omitted.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--no-clone`
+
+Skip cloning the repository; the agent reviews the diff only. Faster, but loses AGENTS.md/.agents grounding and all surrounding-code context.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--model`
+
+The Claude model to use.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'claude-opus-4-8'`
+
+#### `--max-turns`
+
+The maximum number of agent turns.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'45'`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`pressable:add-bilmur-tracking`
+-------------------------------
+
+Adds Bilmur tracking constants to wp-config for Pressable sites.
+
+### Usage
+
+* `pressable:add-bilmur-tracking [--sites SITES] [--no-output] [--dry-run] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
+
+Use this command to add Bilmur tracking constants to a given Pressable site, or to multiple sites using a CSV file.
+
+### Arguments
+
+#### `site`
+
+The site URL or domain to add tracking constants to.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--sites`
+
+Path to a CSV file containing sites to process (Site,URL,Host,Done,Notes).
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--no-output`
+
+Skip confirmations and minimize output.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--dry-run`
+
+Check constants without making any changes.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -2481,7 +3446,7 @@ Adds a given domain to a given Pressable site and optionally sets it as primary.
 
 ### Usage
 
-* `pressable:add-site-domain [--primary] [--dev] [--no-autocomplete] [--] <site> <domain>`
+* `pressable:add-site-domain [--primary] [--dev] [--force-update] [--no-autocomplete] [--] <site> <domain>`
 
 This command allows you to add a new domain to a Pressable site. If the given domain is to also be set as primary, then any 1Password entries using the old URL will be updated as well.
 
@@ -2518,6 +3483,16 @@ Set the given domain as the primary one.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -2612,7 +3587,7 @@ Creates a development clone of an existing Pressable site.
 
 ### Usage
 
-* `pressable:clone-site [--datacenter DATACENTER] [--branch BRANCH] [--skip-safety-net] [--dev] [--no-autocomplete] [--] <site> [<label>]`
+* `pressable:clone-site [--datacenter DATACENTER] [--branch BRANCH] [--skip-safety-net] [--dev] [--force-update] [--no-autocomplete] [--] <site> [<label>]`
 * `pressable:create-development-site`
 
 Use this command to create a development clone of an existing Pressable site.
@@ -2670,6 +3645,16 @@ Skip the installation of SafetyNet as a mu-plugin.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -2764,7 +3749,7 @@ Creates a new production site on Pressable.
 
 ### Usage
 
-* `pressable:create-site [--datacenter DATACENTER] [--repository REPOSITORY] [--dev] [--no-autocomplete] [--] <name>`
+* `pressable:create-site [--datacenter DATACENTER] [--project-template PROJECT-TEMPLATE] [--no-code-theme [NO-CODE-THEME]] [--repository REPOSITORY] [--dev] [--force-update] [--no-autocomplete] [--] <name>`
 * `pressable:create-production-site`
 
 Use this command to create a new production site on Pressable.
@@ -2791,6 +3776,26 @@ The datacenter to create the site in. Defaults to `Dallas, Texas`.
 * Is negatable: no
 * Default: `NULL`
 
+#### `--project-template`
+
+The project template to use for the site. Either `project` or `no-code-project`. Defaults to `project`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--no-code-theme`
+
+The name of the no-code theme to use for the repository if using the `no-code-project` template.
+
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
 #### `--repository`
 
 The GitHub repository to deploy to the site from.
@@ -2804,6 +3809,16 @@ The GitHub repository to deploy to the site from.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -2898,7 +3913,7 @@ Creates a new Pressable site collaborator.
 
 ### Usage
 
-* `pressable:create-site-collaborator [--dev] [--no-autocomplete] [--] <site> <email>`
+* `pressable:create-site-collaborator [--dev] [--force-update] [--no-autocomplete] [--] <site> <email>`
 
 Use this command to create a new Pressable site collaborator.
 
@@ -2925,6 +3940,16 @@ The email address of the collaborator to create.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -3019,7 +4044,7 @@ Deletes a collaborator from Pressable sites.
 
 ### Usage
 
-* `pressable:delete-site-collaborator [--multiple MULTIPLE] [--delete-wp-user] [--dev] [--no-autocomplete] [--] <email> [<site>]`
+* `pressable:delete-site-collaborator [--multiple MULTIPLE] [--delete-wp-user] [--dev] [--force-update] [--no-autocomplete] [--] <email> [<site>]`
 
 Use this command to delete a collaborator from Pressable sites.
 
@@ -3066,6 +4091,282 @@ Also delete the WordPress user associated with the collaborator.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`pressable:download-site-database`
+----------------------------------
+
+Download a SQL dump of the database from a Pressable site.
+
+### Usage
+
+* `pressable:download-site-database [--destination DESTINATION] [--dev] [--force-update] [--no-autocomplete] [--] <site>`
+
+Use this command to export and download the database of a Pressable site. The dump is gzipped on the server before transfer, and decompressed locally unless the destination ends in `.gz`.
+
+### Arguments
+
+#### `site`
+
+Domain or Pressable site ID to download the database from.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--destination`
+
+The destination path where the SQL dump will be saved. Ends in `.gz` to keep it compressed.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`pressable:download-site-plugins`
+---------------------------------
+
+Download plugins from a Pressable site.
+
+### Usage
+
+* `pressable:download-site-plugins [--destination DESTINATION] [--dev] [--force-update] [--no-autocomplete] [--] <site>`
+
+Use this command to download all plugins from wp-content/plugins on a Pressable site.
+
+### Arguments
+
+#### `site`
+
+Domain or Pressable site ID to download plugins from.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--destination`
+
+The destination path where the plugin archive will be saved.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -3160,7 +4461,7 @@ Displays the most recent PHP errors for a given Pressable site.
 
 ### Usage
 
-* `pressable:list-site-php-errors [--limit LIMIT] [--format FORMAT] [--severity SEVERITY] [--source SOURCE] [--audit] [--dev] [--no-autocomplete] [--] [<site>]`
+* `pressable:list-site-php-errors [--limit LIMIT] [--format FORMAT] [--severity SEVERITY] [--source SOURCE] [--audit] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
 
 This command allows you to figure out what is preventing a website from loading.
 
@@ -3229,6 +4530,16 @@ Whether to check all the sites for the ones with the highest number of errors.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -3323,7 +4634,7 @@ Opens an interactive SSH or SFTP shell to a given Pressable site.
 
 ### Usage
 
-* `pressable:open-site-shell [--shell-type SHELL-TYPE] [--dev] [--no-autocomplete] [--] <site>`
+* `pressable:open-site-shell [--shell-type SHELL-TYPE] [--dev] [--force-update] [--no-autocomplete] [--] <site>`
 
 Use this command to open an interactive SSH or SFTP shell to a given Pressable site.
 
@@ -3352,6 +4663,16 @@ The type of shell to open. Accepts either "ssh" or "sftp". Default "ssh".
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -3446,7 +4767,7 @@ Rotates the SFTP user password of a given user on Pressable sites.
 
 ### Usage
 
-* `pressable:rotate-site-sftp-user-password [-u|--user USER] [--multiple MULTIPLE] [--dry-run] [--dev] [--no-autocomplete] [--] [<site>]`
+* `pressable:rotate-site-sftp-user-password [-u|--user USER] [--multiple MULTIPLE] [--dry-run] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
 
 This command allows you to rotate the SFTP password of users on Pressable sites.
 
@@ -3495,6 +4816,16 @@ Execute a dry run. It will output all the steps, but will keep the current SFTP 
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -3589,7 +4920,7 @@ Rotates the WordPress user password of a given user on Pressable sites.
 
 ### Usage
 
-* `pressable:rotate-site-wp-user-password [-u|--user USER] [--multiple MULTIPLE] [--dry-run] [--dev] [--no-autocomplete] [--] [<site>]`
+* `pressable:rotate-site-wp-user-password [-u|--user USER] [--multiple MULTIPLE] [--dry-run] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
 
 This command allows you to rotate the WP password of users on Pressable sites. Finally, it attempts to update the 1Password values of rotated passwords as well.
 
@@ -3638,6 +4969,16 @@ Execute a dry run. It will output all the steps, but will keep the current WP us
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -3732,7 +5073,7 @@ Runs a given WP-CLI command on a given Pressable site.
 
 ### Usage
 
-* `pressable:run-site-wp-cli-command [--multiple MULTIPLE] [--skip-output] [--dev] [--no-autocomplete] [--] <wp-cli-command> [<site>]`
+* `pressable:run-site-wp-cli-command [--multiple MULTIPLE] [--skip-output] [--dev] [--force-update] [--no-autocomplete] [--] <wp-cli-command> [<site>]`
 
 This command allows you to run an arbitrary WP-CLI command on a Pressable site.
 
@@ -3779,6 +5120,16 @@ Skip outputting the response to the console.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -3873,7 +5224,7 @@ Uploads the site icon as apple-touch-icon.png to the Pressable sites.
 
 ### Usage
 
-* `pressable:upload-site-icon [--dev] [--no-autocomplete] [--] <site>`
+* `pressable:upload-site-icon [--dev] [--force-update] [--no-autocomplete] [--] <site>`
 
 If a site is displaying a white square icon when bookmarking it in iOS, this command may help fix it.
 
@@ -3892,6 +5243,16 @@ ID or URL of the site to upload the icon to.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -3986,7 +5347,7 @@ Add a given sticker to a WPCOM site.
 
 ### Usage
 
-* `wpcom:add-site-sticker [--dev] [--no-autocomplete] [--] <site> <sticker>`
+* `wpcom:add-site-sticker [--dev] [--force-update] [--no-autocomplete] [--] <site> <sticker>`
 
 Use this command to associate a new sticker with a WPCOM site.
 
@@ -4013,6 +5374,209 @@ Sticker to add to the site. Any sticker with the team-51- prefix and the blocked
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`wpcom:atlantis-status`
+-----------------------
+
+Reports Atlantis plugin and module status across Jetpack-connected sites.
+
+### Usage
+
+* `wpcom:atlantis-status [--site SITE] [--module MODULE] [--prod|--no-prod] [--issues-only|--no-issues-only] [--with-messages-only] [--export EXPORT] [--export-format EXPORT-FORMAT] [--export-exclude EXPORT-EXCLUDE] [--dev] [--force-update] [--no-autocomplete]`
+
+Calls the OpsOasis batch endpoint for `a8csp-atlantis/v1/status` and prints a per-site report. By default every connected site is queried; pass `--site` to inspect a single site. By default every Atlantis module is shown as its own column; pass `--module` to narrow to one. Sites without Atlantis installed are reported as `not installed`.
+
+### Options
+
+#### `--site`
+
+Restrict the report to a single site, identified by its WPCOM ID or URL. Skips the full fleet fetch.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--module`
+
+Restrict the report to a single module column. Accepted values: messages, colophon, tracking, autoupdates, bot-protection.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--prod|--no-prod`
+
+Exclude any site whose URL contains the substring "staging" (case-insensitive). Use --no-prod to suppress the prompt and include staging sites. When neither is set you will be prompted (unless --no-interaction).
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--issues-only|--no-issues-only`
+
+Only show sites where Atlantis is not installed or at least one module is not on. Mandatory modules such as Bot Protection are never counted as issues (their `inherit`/`off` states are deliberate). Use --no-issues-only to suppress the prompt and show all sites. When neither is set you will be prompted (unless --no-interaction).
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--with-messages-only`
+
+Only show sites that have at least one stored Atlantis custom message.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--export`
+
+If provided, the report will be saved to this file in addition to the terminal.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--export-format`
+
+The format to export the report in. Accepted values are `json` and `csv`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'csv'`
+
+#### `--export-exclude`
+
+Exclude columns from the export. Possible values depend on the active --module flag; defaults to `Site ID`, `Site URL`, `Atlantis Version`, plus one column per Atlantis module.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: yes
+* Is negatable: no
+* Default: `array ()`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -4107,7 +5671,7 @@ Creates a new staging site for a WordPress.com site.
 
 ### Usage
 
-* `wpcom:clone-site [--branch BRANCH] [--skip-safety-net] [--dev] [--no-autocomplete] [--] <site>`
+* `wpcom:clone-site [--branch BRANCH] [--skip-safety-net] [--dev] [--force-update] [--no-autocomplete] [--] <site>`
 
 Use this command to create a staging staging site for an existing WordPress.com site.
 
@@ -4125,7 +5689,7 @@ The site for which to create the staging site.
 
 #### `--branch`
 
-The branch to deploy to the site from. Defaults to `develop`.
+The branch to deploy to the site from. Defaults to `develop`. Created off the repository default branch if it does not exist.
 
 * Accept value: yes
 * Is value required: yes
@@ -4146,6 +5710,16 @@ Skip the installation of SafetyNet as a mu-plugin.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -4236,13 +5810,13 @@ Do not ask any interactive question
 `wpcom:connect-site-repository`
 -------------------------------
 
-Connects a WordPress.com site to a GitHub repository for deployments.
+Connects a WordPress.com site to a GitHub repository for deployments and configures deployment webhooks.
 
 ### Usage
 
-* `wpcom:connect-site-repository [--branch BRANCH] [--target_dir TARGET_DIR] [--deploy] [--dev] [--no-autocomplete] [--] <site> <repository>`
+* `wpcom:connect-site-repository [--branch BRANCH] [--branch-source BRANCH-SOURCE] [--target_dir TARGET_DIR] [--deploy] [--dev] [--force-update] [--no-autocomplete] [--] <site> <repository>`
 
-Use this command to connect a WordPress.com site to a GitHub repository for deployments.
+Use this command to connect a WordPress.com site to a GitHub repository for deployments, create a deployment webhook, and sync the webhook secret to OpsOasis.
 
 ### Arguments
 
@@ -4274,6 +5848,16 @@ The branch to deploy from.
 * Is negatable: no
 * Default: `NULL`
 
+#### `--branch-source`
+
+The existing branch to create the deploy branch off of if it does not exist. Defaults to the repository default branch.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
 #### `--target_dir`
 
 The target directory to deploy to.
@@ -4297,6 +5881,16 @@ Trigger a deployment after the connection is complete.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -4391,7 +5985,7 @@ Creates a new production site on WordPress.com.
 
 ### Usage
 
-* `wpcom:create-site [--repository REPOSITORY] [--dev] [--no-autocomplete] [--] <name>`
+* `wpcom:create-site [--repository REPOSITORY] [--project-template [PROJECT-TEMPLATE]] [--no-code-theme [NO-CODE-THEME]] [--dev] [--force-update] [--no-autocomplete] [--] <name>`
 * `wpcom:create-production-site`
 
 Use this command to create a new production site on WordPress.com.
@@ -4418,9 +6012,172 @@ The GitHub repository to deploy to the site from.
 * Is negatable: no
 * Default: `NULL`
 
+#### `--project-template`
+
+The project template to use for the site. Either `project` or `no-code-project`. Defaults to `project`.
+
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--no-code-theme`
+
+The name of the no-code theme to use for the repository if using the `no-code-project` template.
+
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`wpcom:create-site-wp-user`
+---------------------------
+
+Invites your authenticated identity to a WordPress.com site as a non-admin user.
+
+### Usage
+
+* `wpcom:create-site-wp-user [--role ROLE] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
+
+This command sends a WordPress.com invitation to the email associated with your Team51 1Password account (OPSOASIS_WP_USERNAME). Inviting any other email is intentionally not supported. Roles are limited to contributor, author, or editor.
+
+### Arguments
+
+#### `site`
+
+The domain or numeric WPCOM ID of the site to invite yourself to.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--role`
+
+The role to grant. One of: contributor, author, editor, administrator.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'editor'`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -4515,7 +6272,7 @@ Deletes a WP user from WPCOM sites.
 
 ### Usage
 
-* `wpcom:delete-site-wp-user [--multiple MULTIPLE] [--dry-run] [--dev] [--no-autocomplete] [--] <email> [<site>]`
+* `wpcom:delete-site-wp-user [--multiple MULTIPLE] [--dry-run] [--dev] [--force-update] [--no-autocomplete] [--] <email> [<site>]`
 
 Use this command to delete a WP user from WPCOM sites.
 
@@ -4562,6 +6319,16 @@ Perform a dry run without actually deleting users
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -4649,22 +6416,22 @@ Do not ask any interactive question
 * Is negatable: no
 * Default: `false`
 
-`wpcom:list-site-plugins`
--------------------------
+`wpcom:download-site-database`
+------------------------------
 
-List the plugins installed on a WPCOM site.
+Download a SQL dump of the database from a WPCOM site.
 
 ### Usage
 
-* `wpcom:list-site-plugins [--dev] [--no-autocomplete] [--] <site>`
+* `wpcom:download-site-database [--destination DESTINATION] [--dev] [--force-update] [--no-autocomplete] [--] <site>`
 
-Use this command to list the plugins installed on a WPCOM site.
+Use this command to export and download the database of a WPCOM site. The dump is gzipped on the server before transfer, and decompressed locally unless the destination ends in `.gz`.
 
 ### Arguments
 
 #### `site`
 
-Domain or WPCOM ID of the site to list the plugins for.
+Domain or WPCOM site ID to download the database from.
 
 * Is required: yes
 * Is array: no
@@ -4672,9 +6439,162 @@ Domain or WPCOM ID of the site to list the plugins for.
 
 ### Options
 
+#### `--destination`
+
+The destination path where the SQL dump will be saved. Ends in `.gz` to keep it compressed.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`wpcom:download-site-plugins`
+-----------------------------
+
+Download plugins from a WPCOM site.
+
+### Usage
+
+* `wpcom:download-site-plugins [--destination DESTINATION] [--dev] [--force-update] [--no-autocomplete] [--] <site>`
+
+Use this command to download all plugins from wp-content/plugins on a WPCOM site.
+
+### Arguments
+
+#### `site`
+
+Domain or WPCOM site ID to download plugins from.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--destination`
+
+The destination path where the plugin archive will be saved.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -4769,7 +6689,7 @@ Lists the WPCOM stickers associated with a given site.
 
 ### Usage
 
-* `wpcom:list-site-stickers [--dev] [--no-autocomplete] [--] <site>`
+* `wpcom:list-site-stickers [--dev] [--force-update] [--no-autocomplete] [--] <site>`
 
 Use this command to show a list of WPCOM stickers associated with a given site.
 
@@ -4788,6 +6708,16 @@ Domain or WPCOM ID of the site to fetch the stickers for.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -4882,7 +6812,7 @@ Lists all the sites connected to the team's WPCOM account.
 
 ### Usage
 
-* `wpcom:list-sites [--audit [AUDIT]] [--export EXPORT] [--export-format EXPORT-FORMAT] [--export-exclude EXPORT-EXCLUDE] [--dev] [--no-autocomplete]`
+* `wpcom:list-sites [--audit [AUDIT]] [--export EXPORT] [--export-format EXPORT-FORMAT] [--export-exclude EXPORT-EXCLUDE] [--dev] [--force-update] [--no-autocomplete]`
 
 This command will output a summary of the sites connected to WPCOM.
 
@@ -4932,6 +6862,16 @@ Exclude columns from the export option. Possible values: `Site Name`, `Domain`, 
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -5026,7 +6966,7 @@ Exports WooCommerce order statistics for all sites connected to the team's WPCOM
 
 ### Usage
 
-* `wpcom:list-sites-stats-orders [--unit UNIT] [--date DATE] [--export EXPORT] [--dev] [--no-autocomplete]`
+* `wpcom:list-sites-stats-orders [--unit UNIT] [--date DATE] [--export EXPORT] [--dev] [--force-update] [--no-autocomplete]`
 
 This command will output the top grossing WooCommerce sites we support with dollar amounts and an over amount summed across all of our sites.
 
@@ -5069,6 +7009,16 @@ If provided, the output will be saved inside the specified file in CSV format in
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -5163,7 +7113,7 @@ Exports summary statistics for all sites connected to the team's WPCOM account.
 
 ### Usage
 
-* `wpcom:list-sites-stats-summary [--num NUM] [--date DATE] [--period PERIOD] [--export EXPORT] [--dev] [--no-autocomplete]`
+* `wpcom:list-sites-stats-summary [--num NUM] [--date DATE] [--period PERIOD] [--export EXPORT] [--dev] [--force-update] [--no-autocomplete]`
 
 This command will output a summary of WPCOM stats across all of our sites.
 
@@ -5212,6 +7162,16 @@ If provided, the output will be saved inside the specified file in CSV format in
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -5302,11 +7262,11 @@ Do not ask any interactive question
 `wpcom:list-sites-with-sticker`
 -------------------------------
 
-Lists the Blog IDs of sites with a specific sticker.
+Lists the Blog IDs and Site URLs of sites with a specific sticker.
 
 ### Usage
 
-* `wpcom:list-sites-with-sticker [--dev] [--no-autocomplete] [--] <sticker>`
+* `wpcom:list-sites-with-sticker [--dev] [--force-update] [--no-autocomplete] [--] <sticker>`
 
 Use this command to show a list of WPCOM Sites with a specific sticker.
 
@@ -5325,6 +7285,16 @@ Sticker to fetch the sites with.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -5419,7 +7389,7 @@ Removes a given sticker from a WPCOM site.
 
 ### Usage
 
-* `wpcom:remove-site-sticker [--dev] [--no-autocomplete] [--] <site> <sticker>`
+* `wpcom:remove-site-sticker [--dev] [--force-update] [--no-autocomplete] [--] <site> <sticker>`
 
 Use this command to disassociate a sticker from a WPCOM site.
 
@@ -5446,6 +7416,169 @@ Sticker to remove from the site.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`wpcom:rotate-site-sftp-user-password`
+--------------------------------------
+
+Rotates the SFTP/SSH user password on a WPCOM Atomic site.
+
+### Usage
+
+* `wpcom:rotate-site-sftp-user-password [-u|--user USER] [--multiple MULTIPLE] [--dry-run] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
+
+This command rotates the SFTP/SSH user password on one or more WordPress.com Atomic sites. By default the site's primary SSH user is resolved automatically; use --user to override.
+
+### Arguments
+
+#### `site`
+
+The domain or numeric WPCOM ID of the site on which to rotate the SFTP user password.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--user|-u`
+
+The SSH username to rotate the password for. Defaults to the site's primary SSH user.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--multiple`
+
+Determines whether the `site` argument is optional or not. Accepted values are `all` or a comma-separated list of site IDs or URLs.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--dry-run`
+
+Execute a dry run. It will output all the steps, but will keep the current SFTP user password. Useful for checking whether a given input is valid.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -5540,7 +7673,7 @@ Rotates the WordPress user password of a given user on WPCOM sites.
 
 ### Usage
 
-* `wpcom:rotate-site-wp-user-password [-u|--user USER] [--multiple MULTIPLE] [--dry-run] [--dev] [--no-autocomplete] [--] [<site>]`
+* `wpcom:rotate-site-wp-user-password [-u|--user USER] [--multiple MULTIPLE] [--dry-run] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
 
 This command allows you to rotate the WP password of users on WPCOM sites. Finally, it attempts to update the 1Password values of rotated passwords as well.
 
@@ -5589,6 +7722,16 @@ Execute a dry run. It will output all the steps, but will keep the current WP us
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
@@ -5683,7 +7826,7 @@ Runs a given WP-CLI command on a given WordPress.com site.
 
 ### Usage
 
-* `wpcom:run-site-wp-cli-command [--skip-output] [--dev] [--no-autocomplete] [--] <site> <wp-cli-command>`
+* `wpcom:run-site-wp-cli-command [--skip-output] [--dev] [--force-update] [--no-autocomplete] [--] <site> <wp-cli-command>`
 
 This command allows you to run an arbitrary WP-CLI command on a WordPress.com site.
 
@@ -5720,6 +7863,594 @@ Skip outputting the response to the console.
 #### `--dev`
 
 Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`wpcom:site:deployment:webhook:create`
+--------------------------------------
+
+Creates a deployment webhook for a WordPress.com code deployment.
+
+### Usage
+
+* `wpcom:site:deployment:webhook:create [--url URL] [--events EVENTS] [--sync-secret|--no-sync-secret] [--dev] [--force-update] [--no-autocomplete] [--] <site> [<deployment_id>]`
+
+Use this command to create a WPCOM code deployment webhook and persist its one-time secret to OpsOasis.
+
+### Arguments
+
+#### `site`
+
+Domain or WPCOM ID of the site.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `deployment_id`
+
+The code deployment ID. If omitted, the command auto-selects from deployments for the site.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--url`
+
+Webhook destination URL.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'https://opsoasis.wpspecialprojects.com/wp-json/wpcomsp/webhooks/v1/wpcom-deployments'`
+
+#### `--events`
+
+Comma-separated webhook events to subscribe to.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'completed,failed,cancelled'`
+
+#### `--sync-secret|--no-sync-secret`
+
+Persist the one-time webhook secret in OpsOasis immediately.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `true`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`wpcom:site:deployment:webhook:delete`
+--------------------------------------
+
+Deletes a WordPress.com deployment webhook.
+
+### Usage
+
+* `wpcom:site:deployment:webhook:delete [--dev] [--force-update] [--no-autocomplete] [--] <site> [<deployment_id> [<webhook_id>]]`
+
+Use this command to remove a deployment webhook from a WPCOM code deployment.
+
+### Arguments
+
+#### `site`
+
+Domain or WPCOM ID of the site.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `deployment_id`
+
+The code deployment ID. If omitted, the command auto-selects from deployments for the site.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+#### `webhook_id`
+
+The webhook ID. If omitted, the command auto-selects from webhooks for the deployment.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`wpcom:site:deployment:webhook:list`
+------------------------------------
+
+Lists deployment webhooks for a WordPress.com code deployment.
+
+### Usage
+
+* `wpcom:site:deployment:webhook:list [--dev] [--force-update] [--no-autocomplete] [--] <site> [<deployment_id>]`
+
+Use this command to list webhooks configured for a WPCOM code deployment.
+
+### Arguments
+
+#### `site`
+
+Domain or WPCOM ID of the site.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `deployment_id`
+
+The code deployment ID. If omitted, the command auto-selects from deployments for the site.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`wpcom:site:deployment:webhook:sync-secret`
+-------------------------------------------
+
+Syncs an existing WPCOM deployment webhook secret to OpsOasis.
+
+### Usage
+
+* `wpcom:site:deployment:webhook:sync-secret [--dev] [--force-update] [--no-autocomplete] [--] <site> <deployment_id> <webhook_id> <secret>`
+
+Use this command to persist a webhook secret in OpsOasis when automatic sync fails or is skipped.
+
+### Arguments
+
+#### `site`
+
+Domain or WPCOM ID of the site.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `deployment_id`
+
+The code deployment ID.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `webhook_id`
+
+The webhook ID.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `secret`
+
+The one-time webhook secret returned by WPCOM on create.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
 
 * Accept value: no
 * Is value required: no
