@@ -29,14 +29,15 @@ Regenerate it after a PR that adds, removes or renames a command, or changes its
    - `SHELL=/bin/zsh` keeps the `completion` examples on zsh whatever shell you use.
    - `--dev` skips a second update check.
 
-4. Replace your checkout's path:
+4. Replace your local paths:
 
    ```
    sed -i '' "s#$(realpath /usr/local/bin/team51)#/usr/local/bin/team51#g" Home.md
+   sed -i '' "s#'$(pwd -P)'#'.'#g" Home.md
    grep -n "/Users/" Home.md
    ```
 
-   Symfony writes the resolved location of `team51-cli.php` into the `completion` command's `eval` example. The repository and this wiki are public, so without this step your home directory path is published. The `grep` should print nothing.
+   Symfony writes the resolved location of `team51-cli.php` into the `completion` command's `eval` example. Options whose default is the current directory, such as `--snapshot-dir`, print the folder you exported from, which is this wiki checkout; the second line shows them as `'.'`. The repository and this wiki are public, so without this step your home directory path is published. The `grep` should print nothing.
 
 5. Review, commit and push:
 
