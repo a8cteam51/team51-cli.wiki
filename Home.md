@@ -1,10 +1,14 @@
-Team51 CLI 12afc43 (2026-10-02)
+Team51 CLI 14761cc (2026-10-22)
 ===============================
 
 * [`completion`](#completion)
 * [`export-commands`](#export-commands)
 * [`help`](#help)
 * [`list`](#list)
+
+**atlantis:**
+
+* [`atlantis:mark-managed`](#atlantismark-managed)
 
 **deployhq:**
 
@@ -18,7 +22,6 @@ Team51 CLI 12afc43 (2026-10-02)
 
 * [`github:add-checklist`](#githubadd-checklist)
 * [`github:create-repository`](#githubcreate-repository)
-* [`github:export-pattern-to-repo`](#githubexport-pattern-to-repo)
 * [`github:self-add-to-repository`](#githubself-add-to-repository)
 
 **jetpack:**
@@ -28,6 +31,7 @@ Team51 CLI 12afc43 (2026-10-02)
 * [`jetpack:list-site-modules`](#jetpacklist-site-modules)
 * [`jetpack:list-site-plugins`](#jetpacklist-site-plugins)
 * [`jetpack:module-search`](#jetpackmodule-search)
+* [`jetpack:plugin-force-update`](#jetpackplugin-force-update)
 * [`jetpack:plugin-search`](#jetpackplugin-search)
 * [`jetpack:plugin-update`](#jetpackplugin-update)
 * [`jetpack:set-site-module-status`](#jetpackset-site-module-status)
@@ -42,6 +46,7 @@ Team51 CLI 12afc43 (2026-10-02)
 * [`pressable:add-bilmur-tracking`](#pressableadd-bilmur-tracking)
 * [`pressable:add-site-domain`](#pressableadd-site-domain)
 * [`pressable:clone-site`](#pressableclone-site)
+* [`pressable:connect-site-repository`](#pressableconnect-site-repository)
 * [`pressable:create-development-site`](#pressableclone-site)
 * [`pressable:create-production-site`](#pressablecreate-site)
 * [`pressable:create-site`](#pressablecreate-site)
@@ -49,8 +54,12 @@ Team51 CLI 12afc43 (2026-10-02)
 * [`pressable:delete-site-collaborator`](#pressabledelete-site-collaborator)
 * [`pressable:download-site-database`](#pressabledownload-site-database)
 * [`pressable:download-site-plugins`](#pressabledownload-site-plugins)
+* [`pressable:enable-bot-protection`](#pressableenable-bot-protection)
+* [`pressable:list-site-git-deploys`](#pressablelist-site-git-deploys)
 * [`pressable:list-site-php-errors`](#pressablelist-site-php-errors)
 * [`pressable:open-site-shell`](#pressableopen-site-shell)
+* [`pressable:pause-site-deployhq`](#pressablepause-site-deployhq)
+* [`pressable:prepare-site-repository`](#pressableprepare-site-repository)
 * [`pressable:rotate-site-sftp-user-password`](#pressablerotate-site-sftp-user-password)
 * [`pressable:rotate-site-wp-user-password`](#pressablerotate-site-wp-user-password)
 * [`pressable:run-site-wp-cli-command`](#pressablerun-site-wp-cli-command)
@@ -584,6 +593,149 @@ The output format (txt, xml, json, or md)
 #### `--short`
 
 To skip describing commands' arguments
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`atlantis:mark-managed`
+-----------------------
+
+Marks a site as managed for the Atlantis plugin and gives it the fleet autoupdate settings address.
+
+### Usage
+
+* `atlantis:mark-managed [--host HOST] [--dry-run] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
+
+Sets the two options that tell the Atlantis plugin a site is one the team manages: `a8csp_atlantis_managed_site` and `a8csp_atlantis_autoupdate_settings_url`. The address is fetched from OpsOasis rather than kept in this CLI. The site-creation commands do this already; use this command for a site they did not reach. It is idempotent: a site that already holds both values is left alone.
+
+### Arguments
+
+#### `site`
+
+The site (URL, domain, or ID) to mark. Prompted for when omitted.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--host`
+
+Where the site is hosted: `wpcom` or `pressable`. Worked out from the site when omitted.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--dry-run`
+
+Report what would change without writing anything.
 
 * Accept value: no
 * Is value required: no
@@ -1670,155 +1822,6 @@ Do not ask any interactive question
 * Is negatable: no
 * Default: `false`
 
-`github:export-pattern-to-repo`
--------------------------------
-
-Exports a block pattern from a site to a GitHub.
-
-### Usage
-
-* `github:export-pattern-to-repo [--preserve-images] [--dev] [--force-update] [--no-autocomplete] [--] <site> <pattern-name> <category-slug>`
-
-This command exports a specified block pattern into a category within a GitHub repository.
-
-### Arguments
-
-#### `site`
-
-ID or URL of the Pressable site to run the command on.
-
-* Is required: yes
-* Is array: no
-* Default: `NULL`
-
-#### `pattern-name`
-
-The unique identifier of the block pattern to export (e.g., `namespace/pattern-name`).
-
-* Is required: yes
-* Is array: no
-* Default: `NULL`
-
-#### `category-slug`
-
-The slug of the category under which the pattern should be exported. It should be lowercase with hyphens instead of spaces (e.g., `featured-patterns`).
-
-* Is required: yes
-* Is array: no
-* Default: `NULL`
-
-### Options
-
-#### `--preserve-images`
-
-Skip substition of placeholder images.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--dev`
-
-Run the CLI tool in developer mode.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--force-update`
-
-Force update check regardless of when the last check was performed.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--no-autocomplete`
-
-Do not provide options to initialization questions.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--help|-h`
-
-Display help for the given command. When no command is given display help for the list command
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--silent`
-
-Do not output any message
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--quiet|-q`
-
-Only errors are displayed. All other output is suppressed
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--verbose|-v|-vv|-vvv`
-
-Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--version|-V`
-
-Display this application version
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--ansi|--no-ansi`
-
-Force (or disable --no-ansi) ANSI output
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: yes
-* Default: `NULL`
-
-#### `--no-interaction|-n`
-
-Do not ask any interactive question
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
 `github:self-add-to-repository`
 -------------------------------
 
@@ -1953,7 +1956,7 @@ Triages Jetpack connection issues for sites and generates a report.
 
 ### Usage
 
-* `jetpack:connection-triage [--dev] [--force-update] [--no-autocomplete] [--] [<csv-path>]`
+* `jetpack:connection-triage [--export EXPORT] [--export-format EXPORT-FORMAT] [--export-exclude EXPORT-EXCLUDE] [--dev] [--force-update] [--no-autocomplete] [--] [<csv-path>]`
 
 Use this command to identify and analyze sites with Jetpack connection problems. It will check connection status and generate a CSV report with details about problematic connections.
 
@@ -1972,7 +1975,8 @@ The input CSV should have 2 columns:
 - Column 2: Site URL (full URL including protocol)
 
 Generated Report:
-The command generates a CSV report with the following columns:
+The command prints a report and saves it to `jp-connection-<timestamp>.csv` in the current directory, or to the file given
+with `--export`. It has the following columns:
 - Site ID: The WordPress.com blog ID
 - Site URL: The site's URL
 - Status: HTTP status code from connection check
@@ -1990,6 +1994,36 @@ A path to a CSV with 2 columns, blog ID and url. If not provided, will check all
 * Default: `NULL`
 
 ### Options
+
+#### `--export`
+
+If provided, the output will be saved inside the specified file in addition to the terminal.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--export-format`
+
+The format to export the output in. Accepted values are `csv` and `json`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'csv'`
+
+#### `--export-exclude`
+
+Exclude columns from the exported file. Possible values: `Site ID`, `Site URL`, `Status`, `New Blog ID`, `Notes`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: yes
+* Is negatable: no
+* Default: `array ()`
 
 #### `--dev`
 
@@ -2098,7 +2132,7 @@ Export a list of plugins installed on WPCOM or Jetpack-connected sites.
 
 ### Usage
 
-* `jetpack:export-site-plugins [--multiple MULTIPLE] [-d|--destination DESTINATION] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
+* `jetpack:export-site-plugins [--multiple MULTIPLE] [--export EXPORT] [--export-format EXPORT-FORMAT] [--export-exclude EXPORT-EXCLUDE] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
 
 Use this command to export a list of plugins installed on sites. Only sites with an active Jetpack connection to WPCOM are included.
 
@@ -2124,15 +2158,35 @@ Determines whether the `site` argument is optional or not. Accepted values are `
 * Is negatable: no
 * Default: `NULL`
 
-#### `--destination|-d`
+#### `--export`
 
-The destination file to export the plugins to.
+If provided, the output will be saved inside the specified file in addition to the terminal.
 
 * Accept value: yes
 * Is value required: yes
 * Is multiple: no
 * Is negatable: no
 * Default: `NULL`
+
+#### `--export-format`
+
+The format to export the output in. Accepted values are `csv` and `json`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'csv'`
+
+#### `--export-exclude`
+
+Exclude columns from the exported file. Possible values: `Site ID`, `Site URL`, `Plugin Name`, `Plugin Slug`, `Plugin Version`, `Plugin Status`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: yes
+* Is negatable: no
+* Default: `array ()`
 
 #### `--dev`
 
@@ -2487,7 +2541,7 @@ List all connected sites where a given Jetpack module is in a given status.
 
 ### Usage
 
-* `jetpack:module-search [--status STATUS] [--dev] [--force-update] [--no-autocomplete] [--] <module>`
+* `jetpack:module-search [--status STATUS] [--export EXPORT] [--export-format EXPORT-FORMAT] [--export-exclude EXPORT-EXCLUDE] [--dev] [--force-update] [--no-autocomplete] [--] <module>`
 
 Use this command to find which sites have a given Jetpack module in a given status. Only sites with an active Jetpack connection to WPCOM are searched through.
 
@@ -2512,6 +2566,249 @@ The status to check for. Must be one of 'on' or 'off'. By default, 'on'.
 * Is multiple: no
 * Is negatable: no
 * Default: `NULL`
+
+#### `--export`
+
+If provided, the output will be saved inside the specified file in addition to the terminal.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--export-format`
+
+The format to export the output in. Accepted values are `csv` and `json`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'csv'`
+
+#### `--export-exclude`
+
+Exclude columns from the exported file. Possible values: `Site ID`, `Site URL`, `Status`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: yes
+* Is negatable: no
+* Default: `array ()`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`jetpack:plugin-force-update`
+-----------------------------
+
+Force-reinstalls a plugin from a specific package (URL or local zip) across Jetpack-connected sites, over SSH.
+
+### Usage
+
+* `jetpack:plugin-force-update [--package PACKAGE] [--sites SITES] [--install-new] [--activate] [--limit LIMIT] [--log LOG] [--no-output] [--yes] [--dry-run] [--dev] [--force-update] [--no-autocomplete] [--] <plugin>`
+
+The deliberate, riskier sibling of `jetpack:plugin-update`: installs a specific package with `wp plugin install --force` over SSH. Use it only to replace, reinstall, or downgrade a plugin from an exact build. By default it only touches sites that already have the plugin and never force-activates it.
+
+### Arguments
+
+#### `plugin`
+
+The plugin slug (folder name) to force-install, e.g. `a8csp-atlantis`.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--package`
+
+The package to install: an http(s) URL, or a path to a local .zip file.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--sites`
+
+Which sites to act on: `production`, `staging` (both by URL substring), a comma-separated list of URLs/IDs, or a path to a CSV file (first column). Defaults to the whole Jetpack fleet.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--install-new`
+
+Also install the plugin on requested sites that do not yet have it (gated by an extra confirmation).
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--activate`
+
+Activate the plugin on sites where it is newly installed. Only valid with --install-new; existing sites keep their current activation state.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--limit`
+
+Process at most this many sites this run (applied after filtering and the ledger skip-list).
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--log`
+
+Path to the JSONL ledger (append-only audit log + resume skip-list). Defaults to plugin-force-update-ledger.jsonl in the CLI directory.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--no-output`
+
+Minimize output (for large runs). Does not skip the confirmations — use --yes for that.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--yes`
+
+Skip the confirmation prompts before force-installing.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--dry-run`
+
+Report what would change without writing anything (no installs, no ledger entries).
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
 
 #### `--dev`
 
@@ -2688,7 +2985,7 @@ If provided, the output will be saved inside the specified file in addition to t
 
 #### `--export-format`
 
-The format to export the sites in. Accepted values are `json`, and `csv`.
+The format to export the output in. Accepted values are `csv` and `json`.
 
 * Accept value: yes
 * Is value required: yes
@@ -2698,7 +2995,7 @@ The format to export the sites in. Accepted values are `json`, and `csv`.
 
 #### `--export-exclude`
 
-Exclude columns from the export option. Possible values: `Site ID`, `Site URL`, `Plugin Name`, `Plugin Slug`, `Plugin Version`, and `Plugin Status`.
+Exclude columns from the exported file. Possible values: `Site ID`, `Site URL`, `Plugin Name`, `Plugin Slug`, `Plugin Version`, `Plugin Status`.
 
 * Accept value: yes
 * Is value required: yes
@@ -3174,7 +3471,7 @@ The Claude model to use.
 * Is value required: yes
 * Is multiple: no
 * Is negatable: no
-* Default: `'claude-opus-4-8'`
+* Default: `'claude-opus-5-5'`
 
 #### `--max-turns`
 
@@ -3587,10 +3884,10 @@ Creates a development clone of an existing Pressable site.
 
 ### Usage
 
-* `pressable:clone-site [--datacenter DATACENTER] [--branch BRANCH] [--skip-safety-net] [--dev] [--force-update] [--no-autocomplete] [--] <site> [<label>]`
+* `pressable:clone-site [--datacenter DATACENTER] [--branch BRANCH] [--skip-repository] [--skip-safety-net] [--keep-data] [--keep-until KEEP-UNTIL] [--dev] [--force-update] [--no-autocomplete] [--] <site> [<label>]`
 * `pressable:create-development-site`
 
-Use this command to create a development clone of an existing Pressable site.
+Use this command to create a development clone of an existing Pressable site. The clone deploys the way the site does: a site that deploys through Pressable's GitHub integration gets a clone connected to the branch, which is created from the site's branch when missing; a site that deploys through DeployHQ gets a clone with a DeployHQ server.
 
 ### Arguments
 
@@ -3632,6 +3929,16 @@ The branch to deploy to the site from. Defaults to `develop`.
 * Is negatable: no
 * Default: `NULL`
 
+#### `--skip-repository`
+
+Clone without looking for the site's GitHub repository or connecting the clone to it, and without asking about it.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
 #### `--skip-safety-net`
 
 Skip the installation of SafetyNet as a mu-plugin.
@@ -3641,6 +3948,217 @@ Skip the installation of SafetyNet as a mu-plugin.
 * Is multiple: no
 * Is negatable: no
 * Default: `false`
+
+#### `--keep-data`
+
+Keep the source site's users, orders and subscriptions on the clone (sets SAFETY_NET_DELETE_DATA to false). Safety Net still scrubs credentials, deactivates risky plugins, blocks emails and blocks logins of copied customer accounts.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--keep-until`
+
+With --keep-data: delete the kept data on the first page load after this date, YYYY-MM-DD (sets SAFETY_NET_KEEP_UNTIL). Without it, the data is kept until SAFETY_NET_DELETE_DATA is removed.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`pressable:connect-site-repository`
+-----------------------------------
+
+Connects a Pressable site to a GitHub repository through Pressable's GitHub integration.
+
+### Usage
+
+* `pressable:connect-site-repository [--branch BRANCH] [--destination-path DESTINATION-PATH] [--repository-subdirectory REPOSITORY-SUBDIRECTORY] [--no-wait] [--force] [--snapshot-dir SNAPSHOT-DIR] [--dev] [--force-update] [--no-autocomplete] [--] <site> <repository>`
+
+Use this command to connect a Pressable site to a GitHub repository. OpsOasis stores the GitHub deploy token on the Pressable account. Before connecting, the command refuses a site that is already connected, has a destination path stored when asked to deploy into the document root, or still has a DeployHQ server that deploys to it on every push (see `pressable:pause-site-deployhq`), and a branch whose .deployignore does not pass `pressable:prepare-site-repository --check`. It then shows what the first deploy deletes and saves a snapshot of wp-content. After connecting, it resets any path Pressable kept from before, queues a deploy when the connection did not, and waits for the deploy to finish unless --no-wait is given.
+
+### Arguments
+
+#### `site`
+
+The domain or numeric Pressable ID of the site to connect.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `repository`
+
+The slug of the GitHub repository to connect.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--branch`
+
+The branch to deploy.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--destination-path`
+
+The path under the site's document root to deploy into. Pass an empty value for the document root itself.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'wp-content'`
+
+#### `--repository-subdirectory`
+
+The directory within the repository to deploy from. Defaults to the repository root, whatever the site had before.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--no-wait`
+
+Return once the first deploy has started instead of waiting for it to finish.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force`
+
+Connect although the branch's .deployignore did not pass its check, or the layout cannot be checked. The other checks still apply.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--snapshot-dir`
+
+The local folder to save the wp-content snapshot in.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'.'`
 
 #### `--dev`
 
@@ -3752,7 +4270,7 @@ Creates a new production site on Pressable.
 * `pressable:create-site [--datacenter DATACENTER] [--project-template PROJECT-TEMPLATE] [--no-code-theme [NO-CODE-THEME]] [--repository REPOSITORY] [--dev] [--force-update] [--no-autocomplete] [--] <name>`
 * `pressable:create-production-site`
 
-Use this command to create a new production site on Pressable.
+Use this command to create a new production site on Pressable. With a repository, the site deploys its `trunk` through Pressable's GitHub integration, and a repository this command creates gets its .deployignore prepared first. A site Pressable has not enrolled in that integration deploys through DeployHQ instead.
 
 ### Arguments
 
@@ -3909,13 +4427,15 @@ Do not ask any interactive question
 `pressable:create-site-collaborator`
 ------------------------------------
 
-Creates a new Pressable site collaborator.
+Creates a new Pressable site collaborator on one or more sites.
 
 ### Usage
 
-* `pressable:create-site-collaborator [--dev] [--force-update] [--no-autocomplete] [--] <site> <email>`
+* `pressable:create-site-collaborator [--multiple MULTIPLE] [--dev] [--force-update] [--no-autocomplete] [--] [<site> [<email>]]`
 
 Use this command to create a new Pressable site collaborator.
+
+To add them to a site and its related sites (the sites cloned from the same root), pass `--multiple=related`. To add them to a list of sites, pass `--multiple=<site>,<site>` and leave out the site argument: `team51 pressable:create-site-collaborator --multiple=example.com,example.net someone@example.com`.
 
 ### Arguments
 
@@ -3923,7 +4443,7 @@ Use this command to create a new Pressable site collaborator.
 
 The domain or numeric Pressable ID of the site to create the collaborator on.
 
-* Is required: yes
+* Is required: no
 * Is array: no
 * Default: `NULL`
 
@@ -3931,11 +4451,21 @@ The domain or numeric Pressable ID of the site to create the collaborator on.
 
 The email address of the collaborator to create.
 
-* Is required: yes
+* Is required: no
 * Is array: no
 * Default: `NULL`
 
 ### Options
+
+#### `--multiple`
+
+Process multiple sites. Use `related` for the given site and its related sites, or a comma-separated list of site IDs or domains.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
 
 #### `--dev`
 
@@ -4454,6 +4984,292 @@ Do not ask any interactive question
 * Is negatable: no
 * Default: `false`
 
+`pressable:enable-bot-protection`
+---------------------------------
+
+Enables WP Cloud Bot Protection on a Pressable site by setting the WPC_BOT_PROTECTION_ENABLED constant in wp-config.
+
+### Usage
+
+* `pressable:enable-bot-protection [--log LOG] [--no-output] [--dry-run] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
+
+Sets `WPC_BOT_PROTECTION_ENABLED = true` in wp-config on a Pressable site over SSH. WoA/Atomic sites already have this armed at the platform level, so only Pressable sites need it. Intended for newly launched sites — one site per run. The command is idempotent: a site that already has the constant set truthy is left alone. A site where the constant is present but *not* truthy is left unchanged and reported as a failure, so a deliberate manual disable is never clobbered but never passes silently either. Every run is appended to a JSONL ledger.
+
+### Arguments
+
+#### `site`
+
+The Pressable site (URL, domain, or ID) to arm. Prompted for when omitted.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--log`
+
+Path to the JSONL ledger (append-only audit log). Defaults to bot-protection-ledger.jsonl in the CLI directory.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--no-output`
+
+Minimize output. Does not skip the confirmation — use --no-interaction for that.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--dry-run`
+
+Report what would change without writing anything (no SSH writes, no ledger entry).
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`pressable:list-site-git-deploys`
+---------------------------------
+
+Lists a Pressable site's GitHub integration settings and its most recent deploys.
+
+### Usage
+
+* `pressable:list-site-git-deploys [--limit LIMIT] [--dev] [--force-update] [--no-autocomplete] [--] <site>`
+
+Use this command to see which repository and branch a Pressable site deploys from, and how its recent deploys went.
+
+### Arguments
+
+#### `site`
+
+The domain or numeric Pressable ID of the site.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--limit`
+
+How many deploys to list, at most 50.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'10'`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
 `pressable:list-site-php-errors`
 --------------------------------
 
@@ -4659,6 +5475,350 @@ The type of shell to open. Accepts either "ssh" or "sftp". Default "ssh".
 * Is multiple: no
 * Is negatable: no
 * Default: `'ssh'`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`pressable:pause-site-deployhq`
+-------------------------------
+
+Stops DeployHQ deploying a Pressable site on every push, or starts it again.
+
+### Usage
+
+* `pressable:pause-site-deployhq [--resume] [--server SERVER] [--dev] [--force-update] [--no-autocomplete] [--] <site> <repository>`
+
+Use this command before connecting a site to Pressable's GitHub integration. It finds every DeployHQ server that deploys to the site, which is the one OpsOasis maps it to and any on a project for the repository that deploys as the site's SFTP owner, and turns off their automatic deployments, leaving their other settings as they are. DeployHQ's API cannot disable a server, and `pressable:connect-site-repository` accepts a server that no longer deploys on push. The command prints how to undo what it changed. With --resume, it turns automatic deployments back on for the servers given with --server.
+
+### Arguments
+
+#### `site`
+
+The domain or numeric Pressable ID of the site.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `repository`
+
+The slug of the GitHub repository the site deploys from.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--resume`
+
+Turn automatic deployments back on instead of off.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--server`
+
+The identifier of a DeployHQ server to act on. Repeatable, and required with --resume.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: yes
+* Is negatable: no
+* Default: `array ()`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--force-update`
+
+Force update check regardless of when the last check was performed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--no-autocomplete`
+
+Do not provide options to initialization questions.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display help for the given command. When no command is given display help for the list command
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--silent`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Only errors are displayed. All other output is suppressed
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--ansi|--no-ansi`
+
+Force (or disable --no-ansi) ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: yes
+* Default: `NULL`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+`pressable:prepare-site-repository`
+-----------------------------------
+
+Writes the Pressable allowlist block into a site repository's .deployignore.
+
+### Usage
+
+* `pressable:prepare-site-repository [--repository REPOSITORY] [--branch BRANCH] [--check] [--prune] [--push] [--yes] [--snapshot-dir SNAPSHOT-DIR] [--dev] [--force-update] [--no-autocomplete] [--] <site>`
+
+Pressable deletes every file on the site that the repository lacks, unless .deployignore protects it. This command clones the branch, works out which components the repository owns, and writes a block that deploys those and protects everything else on the server. It removes negations outside the block, because Pressable lets them beat every other rule. Before writing, it saves a snapshot of wp-content and shows what the first deploy would delete. Use --check to only report whether the branch's file is current.
+
+### Arguments
+
+#### `site`
+
+The domain or numeric Pressable ID of the site the branch deploys to.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--repository`
+
+The slug of the GitHub repository. Defaults to the one the site deploys from.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--branch`
+
+The branch the site deploys. Defaults to the site's Pressable or DeployHQ branch.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--check`
+
+Only report whether the branch's .deployignore is current and passes the checks. Uses git alone.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--prune`
+
+Drop tombstones whose server copies are gone.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--push`
+
+Commit straight to the branch instead of opening a pull request.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--yes`
+
+Write without the opening and final confirmations. Without a terminal, every other question takes its default. Meant for a repository nothing deploys yet.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--snapshot-dir`
+
+The local folder to save the wp-content snapshot in.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'.'`
 
 #### `--dev`
 
@@ -5536,7 +6696,7 @@ Only show sites that have at least one stored Atlantis custom message.
 
 #### `--export`
 
-If provided, the report will be saved to this file in addition to the terminal.
+If provided, the output will be saved inside the specified file in addition to the terminal.
 
 * Accept value: yes
 * Is value required: yes
@@ -5546,7 +6706,7 @@ If provided, the report will be saved to this file in addition to the terminal.
 
 #### `--export-format`
 
-The format to export the report in. Accepted values are `json` and `csv`.
+The format to export the output in. Accepted values are `csv` and `json`.
 
 * Accept value: yes
 * Is value required: yes
@@ -5556,7 +6716,7 @@ The format to export the report in. Accepted values are `json` and `csv`.
 
 #### `--export-exclude`
 
-Exclude columns from the export. Possible values depend on the active --module flag; defaults to `Site ID`, `Site URL`, `Atlantis Version`, plus one column per Atlantis module.
+Exclude columns from the exported file. Possible values: `Site ID`, `Site URL`, `Atlantis Version`, `Managed`, `Custom Msgs`, `Messages`, `Colophon`, `Tracking`, `Autoupdates`, `Bot Protection`. With `--module`, only that module's column is in the report.
 
 * Accept value: yes
 * Is value required: yes
@@ -5671,7 +6831,7 @@ Creates a new staging site for a WordPress.com site.
 
 ### Usage
 
-* `wpcom:clone-site [--branch BRANCH] [--skip-safety-net] [--dev] [--force-update] [--no-autocomplete] [--] <site>`
+* `wpcom:clone-site [--branch BRANCH] [--skip-repository] [--skip-safety-net] [--keep-data] [--keep-until KEEP-UNTIL] [--dev] [--force-update] [--no-autocomplete] [--] <site>`
 
 Use this command to create a staging staging site for an existing WordPress.com site.
 
@@ -5697,6 +6857,16 @@ The branch to deploy to the site from. Defaults to `develop`. Created off the re
 * Is negatable: no
 * Default: `NULL`
 
+#### `--skip-repository`
+
+Create the staging site without the site's GitHub deployment, and without asking about it.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
 #### `--skip-safety-net`
 
 Skip the installation of SafetyNet as a mu-plugin.
@@ -5706,6 +6876,26 @@ Skip the installation of SafetyNet as a mu-plugin.
 * Is multiple: no
 * Is negatable: no
 * Default: `false`
+
+#### `--keep-data`
+
+Keep the source site's users, orders and subscriptions on the staging site (sets SAFETY_NET_DELETE_DATA to false). Safety Net still scrubs credentials, deactivates risky plugins, blocks emails and blocks logins of copied customer accounts.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Is negatable: no
+* Default: `false`
+
+#### `--keep-until`
+
+With --keep-data: delete the kept data on the first page load after this date, YYYY-MM-DD (sets SAFETY_NET_KEEP_UNTIL). Without it, the data is kept until SAFETY_NET_DELETE_DATA is removed.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
 
 #### `--dev`
 
@@ -6841,7 +8031,7 @@ If provided, the output will be saved inside the specified file in addition to t
 
 #### `--export-format`
 
-The format to export the sites in. Accepted values are `json`, and `csv`.
+The format to export the output in. Accepted values are `csv` and `json`.
 
 * Accept value: yes
 * Is value required: yes
@@ -6851,7 +8041,7 @@ The format to export the sites in. Accepted values are `json`, and `csv`.
 
 #### `--export-exclude`
 
-Exclude columns from the export option. Possible values: `Site Name`, `Domain`, `Site ID`, and `Host`.
+Exclude columns from the exported file. Possible values: `Site Name`, `Domain`, `Site ID`, `Host`. With `--audit`, also: `ignore`, `free_pass`, `is_private`, `is_coming_soon`, `is_multisite`, `is_domain_only`, `Result`.
 
 * Accept value: yes
 * Is value required: yes
@@ -6966,7 +8156,7 @@ Exports WooCommerce order statistics for all sites connected to the team's WPCOM
 
 ### Usage
 
-* `wpcom:list-sites-stats-orders [--unit UNIT] [--date DATE] [--export EXPORT] [--dev] [--force-update] [--no-autocomplete]`
+* `wpcom:list-sites-stats-orders [--unit UNIT] [--date DATE] [--export EXPORT] [--export-format EXPORT-FORMAT] [--export-exclude EXPORT-EXCLUDE] [--dev] [--force-update] [--no-autocomplete]`
 
 This command will output the top grossing WooCommerce sites we support with dollar amounts and an over amount summed across all of our sites.
 
@@ -6998,13 +8188,33 @@ For --unit=year: YYYY.
 
 #### `--export`
 
-If provided, the output will be saved inside the specified file in CSV format in addition to the terminal.
+If provided, the output will be saved inside the specified file in addition to the terminal.
 
 * Accept value: yes
 * Is value required: yes
 * Is multiple: no
 * Is negatable: no
 * Default: `NULL`
+
+#### `--export-format`
+
+The format to export the output in. Accepted values are `csv` and `json`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'csv'`
+
+#### `--export-exclude`
+
+Exclude columns from the exported file. Possible values: `Blog ID`, `Site URL`, `Total Gross Sales`, `Total Net Sales`, `Total Orders`, `Total Products`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: yes
+* Is negatable: no
+* Default: `array ()`
 
 #### `--dev`
 
@@ -7113,7 +8323,7 @@ Exports summary statistics for all sites connected to the team's WPCOM account.
 
 ### Usage
 
-* `wpcom:list-sites-stats-summary [--num NUM] [--date DATE] [--period PERIOD] [--export EXPORT] [--dev] [--force-update] [--no-autocomplete]`
+* `wpcom:list-sites-stats-summary [--num NUM] [--date DATE] [--period PERIOD] [--export EXPORT] [--export-format EXPORT-FORMAT] [--export-exclude EXPORT-EXCLUDE] [--dev] [--force-update] [--no-autocomplete]`
 
 This command will output a summary of WPCOM stats across all of our sites.
 
@@ -7151,13 +8361,33 @@ The output will return results over the past [num] days/weeks/months/years, the 
 
 #### `--export`
 
-If provided, the output will be saved inside the specified file in CSV format in addition to the terminal.
+If provided, the output will be saved inside the specified file in addition to the terminal.
 
 * Accept value: yes
 * Is value required: yes
 * Is multiple: no
 * Is negatable: no
 * Default: `NULL`
+
+#### `--export-format`
+
+The format to export the output in. Accepted values are `csv` and `json`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'csv'`
+
+#### `--export-exclude`
+
+Exclude columns from the exported file. Possible values: `Blog ID`, `Site URL`, `Total Views`, `Total Visitors`, `Total Comments`, `Total Followers`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: yes
+* Is negatable: no
+* Default: `array ()`
 
 #### `--dev`
 
@@ -7266,7 +8496,7 @@ Lists the Blog IDs and Site URLs of sites with a specific sticker.
 
 ### Usage
 
-* `wpcom:list-sites-with-sticker [--dev] [--force-update] [--no-autocomplete] [--] <sticker>`
+* `wpcom:list-sites-with-sticker [--export EXPORT] [--export-format EXPORT-FORMAT] [--export-exclude EXPORT-EXCLUDE] [--dev] [--force-update] [--no-autocomplete] [--] <sticker>`
 
 Use this command to show a list of WPCOM Sites with a specific sticker.
 
@@ -7281,6 +8511,36 @@ Sticker to fetch the sites with.
 * Default: `NULL`
 
 ### Options
+
+#### `--export`
+
+If provided, the output will be saved inside the specified file in addition to the terminal.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `NULL`
+
+#### `--export-format`
+
+The format to export the output in. Accepted values are `csv` and `json`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Is negatable: no
+* Default: `'csv'`
+
+#### `--export-exclude`
+
+Exclude columns from the exported file. Possible values: `Blog ID`, `Site URL`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: yes
+* Is negatable: no
+* Default: `array ()`
 
 #### `--dev`
 
