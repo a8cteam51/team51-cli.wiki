@@ -1,4 +1,4 @@
-Team51 CLI 14761cc (2026-10-22)
+Team51 CLI 4ab0563 (2026-11-03)
 ===============================
 
 * [`completion`](#completion)
@@ -22,7 +22,6 @@ Team51 CLI 14761cc (2026-10-22)
 
 * [`github:add-checklist`](#githubadd-checklist)
 * [`github:create-repository`](#githubcreate-repository)
-* [`github:self-add-to-repository`](#githubself-add-to-repository)
 
 **jetpack:**
 
@@ -73,7 +72,6 @@ Team51 CLI 14761cc (2026-10-22)
 * [`wpcom:connect-site-repository`](#wpcomconnect-site-repository)
 * [`wpcom:create-production-site`](#wpcomcreate-site)
 * [`wpcom:create-site`](#wpcomcreate-site)
-* [`wpcom:create-site-wp-user`](#wpcomcreate-site-wp-user)
 * [`wpcom:delete-site-wp-user`](#wpcomdelete-site-wp-user)
 * [`wpcom:download-site-database`](#wpcomdownload-site-database)
 * [`wpcom:download-site-plugins`](#wpcomdownload-site-plugins)
@@ -1721,133 +1719,6 @@ The custom properties to set for the repository.
 * Is multiple: yes
 * Is negatable: no
 * Default: `array ()`
-
-#### `--dev`
-
-Run the CLI tool in developer mode.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--force-update`
-
-Force update check regardless of when the last check was performed.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--no-autocomplete`
-
-Do not provide options to initialization questions.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--help|-h`
-
-Display help for the given command. When no command is given display help for the list command
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--silent`
-
-Do not output any message
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--quiet|-q`
-
-Only errors are displayed. All other output is suppressed
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--verbose|-v|-vv|-vvv`
-
-Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--version|-V`
-
-Display this application version
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--ansi|--no-ansi`
-
-Force (or disable --no-ansi) ANSI output
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: yes
-* Default: `NULL`
-
-#### `--no-interaction|-n`
-
-Do not ask any interactive question
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-`github:self-add-to-repository`
--------------------------------
-
-Adds your authenticated GitHub user (per `gh` CLI) to a repository as a push collaborator.
-
-### Usage
-
-* `github:self-add-to-repository [--dev] [--force-update] [--no-autocomplete] [--] [<repository>]`
-
-This command resolves the currently authenticated GitHub username from the `gh` CLI and adds it to the given repository with `push` permission.
-
-`gh` must be installed and logged in (`gh auth login`). Adding any other user is intentionally not supported.
-
-Poseidon infrastructure repositories (`poseidon-runner`, `poseidon-actions`) are locked and cannot be joined through this command.
-
-### Arguments
-
-#### `repository`
-
-The slug of the GitHub repository to add yourself to.
-
-* Is required: no
-* Is array: no
-* Default: `NULL`
-
-### Options
 
 #### `--dev`
 
@@ -7221,139 +7092,6 @@ The name of the no-code theme to use for the repository if using the `no-code-pr
 * Is multiple: no
 * Is negatable: no
 * Default: `NULL`
-
-#### `--dev`
-
-Run the CLI tool in developer mode.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--force-update`
-
-Force update check regardless of when the last check was performed.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--no-autocomplete`
-
-Do not provide options to initialization questions.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--help|-h`
-
-Display help for the given command. When no command is given display help for the list command
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--silent`
-
-Do not output any message
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--quiet|-q`
-
-Only errors are displayed. All other output is suppressed
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--verbose|-v|-vv|-vvv`
-
-Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--version|-V`
-
-Display this application version
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-#### `--ansi|--no-ansi`
-
-Force (or disable --no-ansi) ANSI output
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: yes
-* Default: `NULL`
-
-#### `--no-interaction|-n`
-
-Do not ask any interactive question
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Is negatable: no
-* Default: `false`
-
-`wpcom:create-site-wp-user`
----------------------------
-
-Invites your authenticated identity to a WordPress.com site as a non-admin user.
-
-### Usage
-
-* `wpcom:create-site-wp-user [--role ROLE] [--dev] [--force-update] [--no-autocomplete] [--] [<site>]`
-
-This command sends a WordPress.com invitation to the email associated with your Team51 1Password account (OPSOASIS_WP_USERNAME). Inviting any other email is intentionally not supported. Roles are limited to contributor, author, or editor.
-
-### Arguments
-
-#### `site`
-
-The domain or numeric WPCOM ID of the site to invite yourself to.
-
-* Is required: no
-* Is array: no
-* Default: `NULL`
-
-### Options
-
-#### `--role`
-
-The role to grant. One of: contributor, author, editor, administrator.
-
-* Accept value: yes
-* Is value required: yes
-* Is multiple: no
-* Is negatable: no
-* Default: `'editor'`
 
 #### `--dev`
 
